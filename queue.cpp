@@ -24,6 +24,17 @@ class queue{
 
         string delFirst(){
             //by M/Hosam Zolman
+            if(first == NULL)
+                return " ";
+            Node *temp = first;
+            string  value = first->process;
+            first =first->next;
+            if(first == NULL)
+            last = NULL;
+            else
+            first->pre = NULL;
+            delete temp;
+            return value;
         }
 
         void showList(){
