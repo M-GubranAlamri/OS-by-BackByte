@@ -1,4 +1,6 @@
 #include <iostream>
+#include <conio.h>
+#include<string>
 using namespace std;
 
 struct Node{
@@ -18,7 +20,11 @@ class queue{
             status=s;
         }
 
-        void addLast(){
+        bool isNull(){
+            return first==NULL ? true : false;
+        }
+
+        void addLast(string value ){
             //by M/Japer Hotrom
         }
 
@@ -30,12 +36,11 @@ class queue{
             string  value = first->process;
             first =first->next;
             if(first == NULL)
-            last = NULL;
+                last = NULL;
             else
-            first->pre = NULL;
+                first->pre = NULL;
             delete temp;
             return value;
-            
         }
 
         void showList(){
@@ -47,5 +52,66 @@ class queue{
 
 int main(){
    // by M/Gubran Alamri
+    queue ready,running,blocked;
+    ready.setStatus("Ready");
+    running.setStatus("Running");
+    blocked.setStatus("Blucked");
 
+    int counter =0;
+    while (true)
+    {
+        cout<<"0-exit from programer .\n";
+        cout<<"1-New Proccess .\n";
+        cout<<"2-Dispatch .\n";
+        cout<<"3-I/O Write .\n";
+        cout<<"4-I/O Complete .\n";
+        cout<<"5-Time-out .\n";
+        cout<<"6-Finsh (exit).\n";
+        cout<<"Enter number of the chose : ";
+
+        char chose=_getwche();
+        switch (chose){
+        case '0' : exit(0);break;
+        case '1' : 
+            counter++;
+            ready.addLast("P"+to_string(counter));break;
+        case '2' : 
+            if(ready.isNull())
+                cout<<"not fund prucess in ready \n";break;
+            running.addLast(ready.delFirst()) ;break;
+        case '3' : 
+            if(running.isNull())
+                cout<<"not fund process running naw \n";break;
+            blocked.addLast(running.delFirst());
+            if(ready.isNull()) break;
+            running.addLast(ready.delFirst()) ;break;
+        case '4' :
+            if(blocked.isNull())
+                cout<<"not fund process blucked naw\n";break;
+            ready.addLast(blocked.delFirst()) ;break;
+        case '5' : 
+            if(running.isNull())
+                cout<<"not fund process running naw \n";break;
+            ready.addLast(running.delFirst());
+            if(ready.isNull()) break;
+            running.addLast(ready.delFirst()) ;break;
+        case '6' : 
+            if(running.isNull())
+                cout<<"not fund process running naw \n";break;
+            running.delFirst();
+            if(ready.isNull()) break;
+            running.addLast(ready.delFirst()) ;break; 
+        default:cout <<"enter one in the chose \n"; break;
+        
+        }
+
+        system("cls");
+        ready.showList();
+        running.showList();
+        blocked.showList();
+        cout<<"\n [Enter]";
+        _getwch();
+        system("cls");
+
+    }
 }
