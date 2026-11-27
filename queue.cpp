@@ -35,6 +35,7 @@ class queue{
             first->pre = NULL;
             delete temp;
             return value;
+            
         }
 
         void showList(){
