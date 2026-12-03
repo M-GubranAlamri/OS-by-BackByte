@@ -68,6 +68,14 @@ public:
     void showList()
     {
         // by M/Khalil Alzakri
+        Node *temp=new Node;
+        temp=first;
+        cout<<status<<" [ ";
+        while(temp!=NULL){
+        	cout<<temp->process<<"   ";
+        	temp=temp->next;
+		}
+		cout<<"] "<<endl;
     }
 };
 
@@ -75,22 +83,27 @@ int main()
 {
     // by M/Gubran Alamri
     queue ready, running, blocked;
-    ready.setStatus("Ready");
+    ready.setStatus("Ready  ");
     running.setStatus("Running");
     blocked.setStatus("Blucked");
 
     int counter = 0;
     while (true)
     {
+		cout<<"========== The Queues ========\n";
+    	ready.showList();
+        running.showList();
+        blocked.showList();
+        cout<<"==============================\n";
         cout << "0-exit from programer .\n";
         cout << "1-New Proccess .\n";
         cout << "2-Dispatch .\n";
         cout << "3-I/O Write .\n";
         cout << "4-I/O Complete .\n";
         cout << "5-Time-out .\n";
-        cout << "6-Finsh (exit).\n";
+        cout << "6-Finsh (exit).\n\n";
         cout << "Enter number of the chose : ";
-
+         
         char chose = _getwche();
         switch (chose)
         {
@@ -102,39 +115,47 @@ int main()
             ready.addLast("P" + to_string(counter));
             break;
         case '2':
-            if (ready.isNull())
+            if (ready.isNull()){
                 cout << "not fund prucess in ready \n";
-            break;
-            running.addLast(ready.delFirst());
+                break;
+			}
+			if (running.isNull())
+            	running.addLast(ready.delFirst());
+            else 
+            	cout <<"\a";
             break;
         case '3':
-            if (running.isNull())
+            if (running.isNull()){
                 cout << "not fund process running naw \n";
-            break;
+            	break;
+			}
             blocked.addLast(running.delFirst());
             if (ready.isNull())
                 break;
             running.addLast(ready.delFirst());
             break;
         case '4':
-            if (blocked.isNull())
+            if (blocked.isNull()){
                 cout << "not fund process blucked naw\n";
-            break;
+            	break;
+			}
             ready.addLast(blocked.delFirst());
             break;
         case '5':
-            if (running.isNull())
+            if (running.isNull()){
                 cout << "not fund process running naw \n";
-            break;
+            	break;
+			}
             ready.addLast(running.delFirst());
             if (ready.isNull())
                 break;
             running.addLast(ready.delFirst());
             break;
         case '6':
-            if (running.isNull())
+            if (running.isNull()){
                 cout << "not fund process running naw \n";
-            break;
+            	break;
+			}
             running.delFirst();
             if (ready.isNull())
                 break;
@@ -143,14 +164,7 @@ int main()
         default:
             cout << "enter one in the chose \n";
             break;
-        }
-
-        system("cls");
-        ready.showList();
-        running.showList();
-        blocked.showList();
-        cout << "\n [Enter]";
-        _getwch();
+    	}
         system("cls");
     }
 }
